@@ -1,0 +1,595 @@
+/* Font dari Google Fonts — harus di paling atas sebelum @import lain */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* ============================================================
+   Global Styles — SI Lampung Craft
+   ============================================================ */
+
+
+/* CSS Custom Properties (Design Tokens) */
+:root {
+  --color-primary: #c8401a;
+  --color-primary-dark: #a83214;
+  --color-primary-light: #f4ddd7;
+  --color-secondary: #2d6a4f;
+  --color-accent: #f4a261;
+  --color-bg: #fdf8f5;
+  --color-text: #1a1a1a;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 8px 28px rgba(0,0,0,0.14);
+  --radius: 12px;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ============================================================
+   Utility Classes Custom
+   ============================================================ */
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(200, 64, 26, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: white;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  padding: 0.55rem 1.3rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-danger {
+  background-color: #dc2626;
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c;
+}
+
+.btn-edit {
+  background-color: #f59e0b;
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-edit:hover {
+  background-color: #d97706;
+}
+
+.btn-delete {
+  background-color: #ef4444;
+  color: white;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+}
+
+/* Card */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+/* Form */
+.form-input {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: white;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(200, 64, 26, 0.12);
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 0.35rem;
+}
+
+.form-error {
+  color: #dc2626;
+  font-size: 0.82rem;
+  margin-top: 0.3rem;
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-primary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.badge-green {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+/* Section */
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Page Layout */
+.page-wrapper {
+  min-height: calc(100vh - 64px);
+  padding: 2.5rem 0;
+}
+
+/* Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th {
+  background-color: #f9fafb;
+  color: #374151;
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--color-border);
+  font-family: var(--font-heading);
+}
+
+.data-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover td {
+  background-color: #fafafa;
+}
+
+/* Loading spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Toast notifikasi */
+.toast-container {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.toast {
+  padding: 0.85rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  animation: slideIn 0.3s ease;
+  min-width: 280px;
+  max-width: 380px;
+}
+
+.toast-success {
+  background-color: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.toast-error {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+}
+
+.toast-info {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #93c5fd;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(3px);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: scaleIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #c8401a 0%, #a83214 40%, #7c2d12 100%);
+}
+
+/* Stat Card */
+.stat-card {
+  background: white;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* Image placeholder */
+.img-placeholder {
+  background: linear-gradient(135deg, #f3e8e0, #f9e8de);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c8401a;
+  font-size: 2.5rem;
+}
+
+/* ============================================================
+   Responsive Navbar
+   ============================================================ */
+
+/* Desktop: tampilkan nav links, sembunyikan hamburger */
+.nav-desktop {
+  display: flex;
+}
+
+.nav-hamburger {
+  display: none;
+}
+
+/* Mobile: sembunyikan nav links, tampilkan hamburger */
+@media (max-width: 768px) {
+  .nav-desktop {
+    display: none !important;
+  }
+
+  .nav-hamburger {
+    display: block !important;
+  }
+}
+
+/* ============================================================
+   Hero Section — hilangkan efek glow biru
+   ============================================================ */
+.hero-gradient {
+  background: linear-gradient(135deg, #c8401a 0%, #a83214 40%, #7c2d12 100%);
+  box-shadow: none !important;
+  outline: none !important;
+  border: none !important;
+}
+
+.hero-gradient + * {
+  box-shadow: none;
+  border-top: none;
+}
+
+/* ============================================================
+   Galeri — pastikan teks overlay selalu terbaca
+   ============================================================ */
+.galeri-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+  color: white !important;
+  padding: 1rem 0.75rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ============================================================
+   Responsive Utilities
+   ============================================================ */
+@media (max-width: 640px) {
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .page-wrapper {
+    padding: 1.5rem 0;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+}
+
+/* ============================================================
+   Typewriter Cursor — kedip seperti kursor teks sungguhan
+   ============================================================ */
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* ============================================================
+   Glowing Text Animation — teks bercahaya, berubah warna & makin terang
+   ============================================================ */
+@keyframes glowingTextShift {
+  0% {
+    color: #fef08a;
+    text-shadow: 0 0 6px rgba(254, 240, 138, 0.5), 0 0 12px rgba(251, 191, 36, 0.3);
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  30% {
+    color: #fed7aa;
+    text-shadow: 0 0 10px rgba(251, 146, 60, 0.7), 0 0 22px rgba(249, 115, 22, 0.5), 0 0 35px rgba(234, 88, 12, 0.3);
+    filter: brightness(1.2);
+    transform: scale(1.02);
+  }
+  60% {
+    color: #ffffff;
+    text-shadow: 0 0 16px rgba(255, 255, 255, 0.95), 0 0 32px rgba(251, 191, 36, 0.85), 0 0 50px rgba(245, 158, 11, 0.65);
+    filter: brightness(1.4);
+    transform: scale(1.03);
+  }
+  85% {
+    color: #fde047;
+    text-shadow: 0 0 12px rgba(253, 224, 71, 0.8), 0 0 24px rgba(251, 191, 36, 0.5);
+    filter: brightness(1.2);
+    transform: scale(1.01);
+  }
+  100% {
+    color: #fef08a;
+    text-shadow: 0 0 6px rgba(254, 240, 138, 0.5), 0 0 12px rgba(251, 191, 36, 0.3);
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+.hero-glow-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+  animation: glowingTextShift 3.5s ease-in-out infinite;
+  user-select: none;
+}
+
+/* ============================================================
+   Hero CTA Buttons — Efek Zooming Lembut & Bouncy (Cubic-Bezier)
+   ============================================================ */
+.btn-hero-primary {
+  background: white;
+  color: var(--color-primary);
+  padding: 0.85rem 1.85rem;
+  border-radius: 12px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  will-change: transform, box-shadow;
+}
+
+.btn-hero-primary:hover {
+  transform: scale(1.07) translateY(-3px);
+  box-shadow: 0 10px 28px rgba(251, 191, 36, 0.45), 0 6px 20px rgba(0,0,0,0.22);
+}
+
+.btn-hero-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-hero-secondary {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  padding: 0.85rem 1.85rem;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  cursor: pointer;
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+  will-change: transform, background-color, border-color, box-shadow;
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(255,255,255,0.28);
+  border-color: rgba(255,255,255,0.85);
+  transform: scale(1.07) translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.btn-hero-secondary:active {
+  transform: scale(0.96);
+}
+
+
+
