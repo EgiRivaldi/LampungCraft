@@ -9,11 +9,16 @@ dist/
 
 # Environment variables
 backend/.env
+frontend/.env
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Runtime uploaded media
+backend/uploads/*
+!backend/uploads/.gitkeep
 
 # Logs
 npm-debug.log*
